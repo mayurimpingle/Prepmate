@@ -1,0 +1,424 @@
+
+/* THEME VARIABLES */
+
+:root,
+[data-theme="light"] {
+  --bg: #f5f6fc;
+  --surface: #ffffff;
+  --text: #18213b;
+  --muted: #68738c;
+  --primary: #7257e8;
+  --primary-hover: #5b40cc;
+  --border: #e5e7f0;
+  --shadow: 0 10px 35px rgba(30, 35, 80, 0.08);
+}
+
+[data-theme="dark"] {
+  --bg: #101426;
+  --surface: #1c2340;
+  --text: #f4f5ff;
+  --muted: #a7afc8;
+  --primary: #9a83ff;
+  --primary-hover: #8065ed;
+  --border: #343c5b;
+  --shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* GLOBAL */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.app {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s ease;
+}
+
+/* NAVBAR */
+
+.navbar {
+  min-height: 75px;
+  padding: 15px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.navbar h2 {
+  font-size: 27px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.navbar h2 span {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.nav-links span {
+  color: var(--muted);
+}
+
+.login-btn,
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 11px 17px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.login-btn:hover,
+.theme-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(114, 87, 232, 0.13), transparent 35%);
+}
+
+.hero-content {
+  max-width: 750px;
+}
+
+.tagline {
+  color: var(--primary);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+.description {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 17px;
+  max-width: 600px;
+  margin: 20px 0;
+}
+
+.small-text {
+  color: var(--muted);
+  margin-top: 22px;
+}
+
+/* BUTTONS */
+
+.start-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 24px;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+.start-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.start-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.back-btn {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 9px;
+  padding: 12px 20px;
+  margin: 25px 10px 0 0;
+  font-weight: 600;
+}
+
+.back-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* ROLE SELECTION */
+
+.roles-section,
+.practice-section {
+  max-width: 1150px;
+  margin: auto;
+  padding: 70px 25px;
+}
+
+.roles-section > h1,
+.practice-section > h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.role-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+  transition: 0.3s ease;
+}
+
+.role-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--primary);
+}
+
+.role-icon {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.role-card h2 {
+  margin-bottom: 12px;
+}
+
+.role-card p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* AUTHENTICATION */
+
+.auth-section {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.auth-card h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.auth-card p {
+  color: var(--muted);
+  margin: 15px 0;
+  line-height: 1.6;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: var(--primary);
+}
+
+.auth-card form button {
+  padding: 14px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.auth-card > button {
+  background: transparent;
+  color: var(--primary);
+  border: none;
+  margin: 10px 8px 0 0;
+}
+
+/* QUIZ */
+
+.question-card {
+  margin-top: 30px;
+  padding: 35px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.question-card h2 {
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+.options-list {
+  display: grid;
+  gap: 13px;
+  margin: 25px 0;
+}
+
+.option-btn {
+  padding: 16px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.option-btn:hover:not(:disabled),
+.option-btn.selected {
+  border-color: var(--primary);
+  background: rgba(114, 87, 232, 0.12);
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+/* ANSWER FEEDBACK */
+
+.answer-feedback {
+  padding: 22px;
+  margin: 25px 0;
+  background: rgba(114, 87, 232, 0.10);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+}
+
+.answer-feedback h3 {
+  margin-bottom: 12px;
+  color: var(--primary);
+}
+
+.answer-feedback p {
+  line-height: 1.7;
+  margin-top: 10px;
+  color: var(--text);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .navbar {
+    padding: 18px 5%;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nav-links {
+    gap: 9px;
+  }
+
+  .hero {
+    min-height: 75vh;
+    padding: 55px 7%;
+  }
+
+  .roles-section,
+  .practice-section {
+    padding: 45px 18px;
+  }
+
+  .roles-section > h1,
+  .practice-section > h1 {
+    font-size: 28px;
+  }
+
+  .auth-card {
+    padding: 25px;
+  }
+
+  .question-card {
+    padding: 22px;
+  }
+}
+/* Dashboard Progress Bar */
+
+.progress-bar {
+  width: 100%;
+  height: 14px;
+  background: #dcd6ed;
+  border-radius: 20px;
+  margin-top: 15px;
+  overflow: hidden;
+  display: block;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #7656e8;
+  border-radius: 20px;
+  display: block;
+  transition: width 0.5s ease;
+}
