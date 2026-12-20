@@ -132,3 +132,71 @@ Open the local URL displayed by Vite in your browser.
 ## Author
 
 Developed as a learning project to improve technical interview preparation for students and fresh graduates.
+Git Tree
+
+Chat
+
+Functions
+
+Tasks
+
+Graph
+18
+
+Analyze Express backend code
+Prepmate
+asks first
+OpenRouter · free
+
+
+
+
+
+
+The start of this conversation is not shown (2,758 earlier entries).
+Show all
+, cors, and loads .env via dotenv` (same as before).
+
+Creates the app = express() instance.
+Applies the middleware: cors() and express.json().
+Defines the same two routes as before:
+GET / → sends "Welcome to PrepMate Backend!"
+GET /api/health → sends { "success": true, "message": "PrepMate API is working!" }
+Exports the app with module.exports = app; so other files (like server.js, or tests) can import it without starting a server.
+server.js (modified)
+This file is now only the entry point:
+
+Imports the app: const app = require('./app');
+Reads the port from process.env.PORT || 5000 (unchanged behavior).
+Calls app.listen(PORT, ...) with the same log message.
+It no longer contains any route definitions or middleware — all of that lives in app.js.
+Behavior preserved
+The endpoints and responses are identical:
+GET / → text "Welcome to PrepMate Backend!"
+GET /api/health → JSON { "success": true, "message": "PrepMate API is working!" }
+The server still starts on port 5000 by default (or the port set in .env).
+No new dependencies were added.
+Quick checklist
+To run it: cd server && node server.js (or npm start if you add a start script later).
+To test the app without starting a server: require('./app') and call it with a tool like Supertest.
+If you want, I can also add a routes/ folder and split the routes into separate files next, but as requested I kept it minimal: one app.js and one server.js.
+
+6m 12s · 62k tokens · 4 tools
+Saved 3 notes to Code-Zero's diary from this chat.
+Jump to bottom
+Ask about this repo…  (Enter to send, Shift+Enter for a new line, / for commands)
+Auto
+AI Provider
+
+OpenRouter
+Model
+
+Auto (free)
+Agent
+
+Code-Zero
+Send
+Analyze Express backend code
+
+Explore my existing Prepmate pr…
+
