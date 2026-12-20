@@ -200,3 +200,16 @@ Analyze Express backend code
 
 Explore my existing Prepmate pr…
 
+## Application Screenshots
+
+### 1. Home Page
+![PrepMate Home Page](screenshots/home.png)
+
+### 2. Login / Registration
+![PrepMate Login](screenshots/login.png)
+
+### 3. Dashboard
+![PrepMate Dashboard](screenshots/dashboard.png)
+
+### 4. Quiz result
+![PrepMate Quiz result](screenshots/result.png)
