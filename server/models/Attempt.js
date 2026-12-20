@@ -13,10 +13,15 @@ const attemptSchema = new mongoose.Schema(
       type: String,
       required: true,
       enum: [
-        'Python Developer',
-        'Java Developer',
-        'Data Analyst'
-      ]
+  'Python Developer',
+  'Java Developer',
+  'Data Analyst',
+  'SQL Developer',
+  'Frontend Developer',
+  'Software Tester',
+  'Data Engineer',
+  'Power BI Developer'
+]
     },
 
     totalQuestions: {

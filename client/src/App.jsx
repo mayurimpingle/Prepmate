@@ -64,6 +64,11 @@ function App() {
   const [score, setScore] = useState(0)
   const [answeredCount, setAnsweredCount] = useState(0)
   const [quizHistory, setQuizHistory] = useState([])
+
+const [historyLoading, setHistoryLoading] = useState(false)
+
+
+
   const [loadingQuestions, setLoadingQuestions] = useState(false)
   const [isChecking, setIsChecking] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
@@ -76,6 +81,73 @@ function App() {
   const [authPassword, setAuthPassword] = useState('')
   const [authMessage, setAuthMessage] = useState('')
   const [authLoading, setAuthLoading] = useState(false)
+
+  useEffect(() => {
+  async function fetchQuizHistory() {
+    if (page !== 'dashboard' || !user) return
+
+    const token = localStorage.getItem('prepmateToken')
+
+    if (!token) return
+
+    setHistoryLoading(true)
+
+    try {
+      const response = await fetch(`${API_URL}/attempts/my`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      })
+
+      const data = await response.json()
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Unable to load quiz history')
+      }
+
+      setQuizHistory(data.attempts || [])
+
+    } catch (error) {
+      console.error('History loading failed:', error)
+    } finally {
+      setHistoryLoading(false)
+    }
+  }
+
+  fetchQuizHistory()
+}, [page, user])
+  // Restore user login when the page refreshes
+  useEffect(() => {
+    async function restoreLogin() {
+      const token = localStorage.getItem('prepmateToken')
+
+      if (!token) return
+
+      try {
+        const response = await fetch(`${API_URL}/auth/me`, {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        })
+
+        const data = await response.json()
+
+        if (!response.ok || !data.success) {
+          localStorage.removeItem('prepmateToken')
+          setUser(null)
+          return
+        }
+
+        setUser(data.user)
+
+      } catch (error) {
+        console.error('Login restoration failed:', error)
+      }
+    }
+
+    restoreLogin()
+  }, [])
+
 
   // Save theme preference
   useEffect(() => {
@@ -248,18 +320,53 @@ function App() {
   }
 
   // Next question
-  function nextQuestion() {
-    
-    if (questionIndex < questions.length - 1) {
-      setQuestionIndex(previous => previous + 1)
-      setSelectedAnswer('')
-      setShowResult(false)
-      setAnswerFeedback(null)
-    } else {
+ 
+
+async function nextQuestion() {
+  if (questionIndex < questions.length - 1) {
+    setQuestionIndex(previous => previous + 1)
+    setSelectedAnswer('')
+    setShowResult(false)
+    setAnswerFeedback(null)
+    return
+  }
+
+  const token = localStorage.getItem('prepmateToken')
+
+  if (token) {
+    try {
+      const response = await fetch(`${API_URL}/attempts`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          role: selectedRole,
+          totalQuestions: questions.length,
+          answeredQuestions: answeredCount,
+          correctAnswers: score,
+          weakTopics: []
+        })
+      })
+
+      const data = await response.json()
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Unable to save quiz history')
+      }
+
+      console.log('Quiz history saved successfully!')
+    } catch (error) {
+      console.error('Quiz history saving failed:', error)
+      setErrorMessage('Quiz completed, but history could not be saved.')
+    }
+  }
+
   setQuizHistory(previous => [
     {
       role: selectedRole,
-      score: score,
+      score,
       total: answeredCount,
       percentage: answeredCount > 0
         ? Math.round((score / answeredCount) * 100)
@@ -271,7 +378,6 @@ function App() {
 
   setPage('result')
 }
-  }
 
   // Restart quiz
   function restartPractice() {
@@ -441,23 +547,23 @@ function App() {
 
       <div className="role-card">
         <div className="role-icon">📝</div>
-        <h2>{quizHistory.reduce((sum, quiz) => sum + quiz.total, 0)}</h2>
+        <h2>{quizHistory.reduce((sum, quiz) => sum + quiz.answeredQuestions, 0)}</h2>
         <p>Total Questions Attempted</p>
       </div>
 
       <div className="role-card">
         <div className="role-icon">✅</div>
-        <h2>{quizHistory.reduce((sum, quiz) => sum + quiz.score, 0)}</h2>
+        <h2>{quizHistory.reduce((sum, quiz) => sum + quiz.correctAnswers, 0)}</h2>
         <p>Correct Answers</p>
       </div>
 
       <div className="role-card">
         <div className="role-icon">📊</div>
         <h2>
-          {quizHistory.reduce((sum, quiz) => sum + quiz.total, 0) > 0
+          {quizHistory.reduce((sum, quiz) => sum + quiz.answeredQuestions, 0) > 0
             ? Math.round(
-                quizHistory.reduce((sum, quiz) => sum + quiz.score, 0) /
-                quizHistory.reduce((sum, quiz) => sum + quiz.total, 0) * 100
+                quizHistory.reduce((sum, quiz) => sum + quiz.correctAnswers, 0) /
+                quizHistory.reduce((sum, quiz) => sum + quiz.answeredQuestions, 0) * 100
               )
             : 0}%
         </h2>
@@ -467,10 +573,10 @@ function App() {
     className="progress-fill"
     style={{
       width: `${
-        quizHistory.reduce((sum, quiz) => sum + quiz.total, 0) > 0
+        quizHistory.reduce((sum, quiz) => sum + quiz.answeredQuestions, 0) > 0
           ? Math.round(
-              quizHistory.reduce((sum, quiz) => sum + quiz.score, 0) /
-              quizHistory.reduce((sum, quiz) => sum + quiz.total, 0) * 100
+              quizHistory.reduce((sum, quiz) => sum + quiz.correctAnswers, 0) /
+              quizHistory.reduce((sum, quiz) => sum + quiz.answeredQuestions, 0) * 100
             )
           : 0
       }%`

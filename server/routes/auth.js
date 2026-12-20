@@ -124,4 +124,35 @@ router.post('/login', async (req, res) => {
     })
   }
 })
+
+// Get currently logged-in user
+const authMiddleware = require('../middleware/authMiddleware')
+
+router.get('/me', authMiddleware, async (req, res) => {
+  try {
+    const user = await User.findById(req.userId).select('-password')
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found'
+      })
+    }
+
+    res.json({
+      success: true,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email
+      }
+    })
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Unable to fetch user'
+    })
+  }
+})
+
 module.exports = router

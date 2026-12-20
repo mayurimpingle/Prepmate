@@ -109,8 +109,94 @@ const questions = [
     correctAnswer: 'Creating data visualizations',
     explanation: 'Power BI is used to analyze data and create reports and visualizations.',
     difficulty: 'Easy'
+  },
+
+  // Software Tester
+  {
+    role: 'Software Tester',
+    topic: 'Software Testing Basics',
+    question: 'What is the main purpose of software testing?',
+    options: [
+      'To find defects',
+      'To design websites',
+      'To write documentation only',
+      'To install software'
+    ],
+    correctAnswer: 'To find defects',
+    explanation: 'Software testing helps identify defects and check whether software meets requirements.',
+    difficulty: 'Easy'
+  },
+  {
+    role: 'Software Tester',
+    topic: 'Testing Types',
+    question: 'Which testing is performed without knowing the internal code?',
+    options: [
+      'White Box Testing',
+      'Black Box Testing',
+      'Unit Testing',
+      'Code Review'
+    ],
+    correctAnswer: 'Black Box Testing',
+    explanation: 'Black Box Testing checks software functionality without examining its internal code.',
+    difficulty: 'Easy'
+  },
+
+  // Data Engineer
+  {
+    role: 'Data Engineer',
+    topic: 'Data Engineering Basics',
+    question: 'What is ETL in data engineering?',
+    options: [
+      'Extract, Transform, Load',
+      'Enter, Transfer, Link',
+      'Execute, Test, Launch',
+      'Export, Track, Learn'
+    ],
+    correctAnswer: 'Extract, Transform, Load',
+    explanation: 'ETL is a process of extracting data, transforming it, and loading it into a destination.',
+    difficulty: 'Easy'
+  },
+  {
+    role: 'Data Engineer',
+    topic: 'Databases',
+    question: 'Which language is commonly used to query relational databases?',
+    options: ['HTML', 'CSS', 'SQL', 'XML'],
+    correctAnswer: 'SQL',
+    explanation: 'SQL is used to retrieve and manage data in relational databases.',
+    difficulty: 'Easy'
+  },
+
+  // Power BI Developer
+  {
+    role: 'Power BI Developer',
+    topic: 'Power BI Basics',
+    question: 'What is a dashboard in Power BI?',
+    options: [
+      'A collection of visualizations',
+      'A programming language',
+      'A database server',
+      'A text editor'
+    ],
+    correctAnswer: 'A collection of visualizations',
+    explanation: 'A Power BI dashboard presents important information through visualizations.',
+    difficulty: 'Easy'
+  },
+  {
+    role: 'Power BI Developer',
+    topic: 'DAX',
+    question: 'What does DAX stand for?',
+    options: [
+      'Data Analysis Expressions',
+      'Digital Analytics Extension',
+      'Data Access XML',
+      'Database Application Exchange'
+    ],
+    correctAnswer: 'Data Analysis Expressions',
+    explanation: 'DAX is a formula language used in Power BI for calculations and data analysis.',
+    difficulty: 'Easy'
   }
 ]
+
 
 const seedQuestions = async () => {
   try {
